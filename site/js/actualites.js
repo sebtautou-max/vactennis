@@ -130,7 +130,8 @@ function parseMarkdown(text) {
   }
 
   const body = lines.slice(bodyStart).join('\n').trim();
-  const excerpt = body.replace(/#{1,6}\s/g, '').substring(0, 150) + '...';
+  const plain = body.replace(/#{1,6}\s/g, '');
+  const excerpt = plain.length > 150 ? plain.substring(0, 150).trimEnd() + '…' : plain;
 
   return {
     title: meta.title || 'Sans titre',
